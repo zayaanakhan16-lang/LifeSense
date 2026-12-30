@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cream: #faf7f0;
+  --navy: #0b2c59;
+  --blue: #1478e8;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Inter, 'Noto Sans Arabic', 'Noto Sans Devanagari', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ls-glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.ls-pill {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline bg-surface text-navy shadow-pill transition-colors;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ls-pill:hover {
+  border-color: #dfd6c3;
+  background: #fffdf8;
+}
+
+.ls-pill-active {
+  @apply border-med bg-med text-white shadow-pill;
+}
+
+.ls-pill-active:hover {
+  @apply border-med-hover bg-med-hover text-white;
+}
+
+.ls-tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.ls-scroll-fade {
+  mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+}
+
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-radius: 8px 0 0 0;
+  color: #5b6b82;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #5b6b82 !important;
+}
+
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+  z-index: 5;
+}
+
+/* Map markers */
+.ls-marker {
+  position: relative;
+  width: 34px;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: bottom center;
+  pointer-events: auto;
+}
+
+.ls-marker-pin {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 10px;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 12px rgba(11, 44, 89, 0.22);
+}
+
+.ls-marker-pin > svg {
+  transform: rotate(45deg);
+}
+
+.ls-marker-best .ls-marker-pin {
+  width: 36px;
+  height: 36px;
+  background: #1478e8;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(20, 120, 232, 0.14), 0 4px 18px rgba(20, 120, 232, 0.45);
+}
+
+.ls-marker-backup .ls-marker-pin {
+  background: #0b2c59;
+}
+
+.ls-marker-nearest .ls-marker-pin {
+  background: #ffffff;
+  border-color: #0b2c59;
+}
+
+.ls-marker-other .ls-marker-pin {
+  width: 24px;
+  height: 24px;
+  background: #0b2c59;
+  border-width: 1.5px;
+}
+
+.ls-marker-ambulance .ls-marker-pin {
+  background: #123a6f;
+}
+
+.ls-marker-selected {
+  z-index: 8;
+}
+
+.ls-pulse {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 9999px;
+  background: rgba(20, 120, 232, 0.35);
+  animation: lsPulse 2.4s ease-out infinite;
+  z-index: 1;
+}
+
+.ls-marker-best .ls-pulse {
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  background: rgba(20, 120, 232, 0.45);
+}
+
+.ls-pulse.delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes lsPulse {
+  0% { transform: scale(0.5); opacity: 0.85; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.ls-user-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1478e8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(20, 120, 232, 0.18), 0 2px 8px rgba(11, 44, 89, 0.3);
+  position: relative;
+  z-index: 3;
+}
+
+.ls-user-pulse {
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+  border: 2px solid rgba(20, 120, 232, 0.35);
+  animation: lsPulse 3s ease-out infinite;
+}
+
+.ls-nav-puck {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1478e8;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 8px rgba(20, 120, 232, 0.18), 0 2px 10px rgba(11, 44, 89, 0.35);
+}
+
+.ls-route-dash {
+  animation: lsDash 1.2s linear infinite;
+}
+
+@keyframes lsDash {
+  to { stroke-dashoffset: -24; }
+}
+
+.ls-slide-up {
+  animation: lsSlideUp 0.24s ease-out;
+}
+
+@keyframes lsSlideUp {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ls-fade-in {
+  animation: lsFadeIn 0.2s ease-out;
+}
+
+@keyframes lsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ls-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #ede7da;
+  border-radius: 22px;
+  box-shadow: 0 12px 38px rgba(11, 44, 89, 0.13);
+  backdrop-filter: blur(16px);
+}
+
+.ls-dark-header {
+  background: linear-gradient(135deg, #0b2c59, #123a6f);
+}
+
+.ls-page {
+  background: #faf7f0;
+  min-height: 100%;
+}
+
+.ls-table th {
+  text-align: start;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5b6b82;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ede7da;
+}
+
+.ls-table td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0ebdf;
+  vertical-align: top;
+}
+
+.ls-table tr:last-child td {
+  border-bottom: 0;
+}
+
+[dir='rtl'] .ls-marker-pin {
+  transform: rotate(45deg) scaleX(-1);
+}
+
+[dir='rtl'] .ls-marker-pin > svg {
+  transform: rotate(-45deg) scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-pulse,
+  .ls-user-pulse,
+  .ls-route-dash,
+  .ls-slide-up,
+  .ls-fade-in {
+    animation: none !important;
+  }
+}
+
+.ls-gap-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(180, 83, 9, 0.18);
+  border: 2px dashed #B45309;
+  box-shadow: 0 0 0 6px rgba(180, 83, 9, 0.08);
+}

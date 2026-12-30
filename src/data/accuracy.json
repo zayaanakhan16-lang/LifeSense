@@ -1,0 +1,16 @@
+{
+  "generated": "2026-12-30",
+  "emergencyEntries": 239,
+  "dialablePct": 100,
+  "languages": 8,
+  "rtlLanguages": 2,
+  "conditions": 12,
+  "osmdocumented": {
+    "sample": "Punjab bbox 30.0,72.5,33.0,76.0",
+    "hospitalsSampled": 400,
+    "documentedEmergency": 45,
+    "pct": 11.2
+  },
+  "phoneCoverage": "measured per search",
+  "routeGeometry": "verified parse"
+}
